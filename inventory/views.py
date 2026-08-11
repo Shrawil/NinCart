@@ -28,3 +28,7 @@ def create_item(request):
         request,
         "create_item.html"
     )
+
+def delete_item(request, item_id):
+    Items.objects.filter(id=item_id).delete()
+    return redirect("inventory")

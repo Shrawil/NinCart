@@ -4,17 +4,41 @@
 
 {% block content %}
 <div class="container my-4">
-    <h2 class="fw-bold mb-4">Inventory Items</h2>
-    <a href="{% url 'create_item' %}" class="btn btn-outline-primary btn-sm">+ Create Item</a>
-    {% for item in items %}
-    <div class="card" style="width: 18rem;">
-        <img src="{% if item.image %}{{item.image.url}}{% else %}https://t3.ftcdn.net/jpg/19/68/35/40/360_F_1968354035_YmixwFOeJUf8M1tphLxTBxp6SRcZlnej.jpg{% endif %}" class="card-img-top" alt="{{item.name}} image">
-        <div class="card-body">
-            <h5 class="card-title">{{item.name}}</h5>
-            <p class="card-text">{{item.desc}}</p>
-            <a href="#" class="btn btn-primary">Delete Item</a>
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0">Inventory Items</h2>
+        <a href="{% url 'create_item' %}" class="btn btn-primary">+ Create Item</a>
+    </div>
+
+    <!-- Responsive Grid Container -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for item in items %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                
+                <!-- Image Wrapper with Fixed Height and Aspect Ratio -->
+                <img src="{% if item.image %}{{ item.image.url }}{% else %}https://t3.ftcdn.net/jpg/19/68/35/40/360_F_1968354035_YmixwFOeJUf8M1tphLxTBxp6SRcZlnej.jpg{% endif %}" 
+                     class="card-img-top" 
+                     alt="{{ item.name }} image"
+                     style="height: 200px; object-fit: cover;">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">{{ item.name }}</h5>
+                    <p class="card-text text-body-secondary flex-grow-1">
+                        {{ item.desc }}
+                    </p>
+                    <div class="pt-3 border-top mt-auto">
+                        <a href="{% url 'delete_item' item.id %}" class="btn btn-outline-danger w-100">Delete Item</a>
+                    </div>
+                </div>
+
+            </div>
         </div>
-    </div> 
-    {% endfor %}
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <p class="text-body-secondary fs-5">No items found in your inventory.</p>
+        </div>
+        {% endfor %}
+    </div>
 </div>
 {% endblock %}
