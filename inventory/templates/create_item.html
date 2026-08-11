@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory | Create Item{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h2 class="fw-bold mb-4">Create Item</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="itemname" class="form-label">Item name</label>
+            <input type="text" class="form-control" id="itemname" name="itemname">
+        </div>
+        <div class="mb-3">
+            <label for="itemcompany" class="form-label">Item company</label>
+            <input type="textarea" class="form-control" id="itemcompany" name="itemcompany">
+        </div>
+        <div class="mb-3">
+            <label for="itemdesc" class="form-label">Item description</label>
+            <input type="textarea" class="form-control" id="itemdesc" name="itemdesc">
+        </div>
+        <div class="mb-3">
+            <label for="itemimage" class="form-label">Item image</label>
+            <input type="file" class="form-control" id="itemimage" name="itemimage">
+        </div>
+        <div class="mb-3">
+            <label for="itemstock" class="form-label">Stock</label>
+            <input type="number" class="form-control" id="itemstock" name="itemstock">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+</div>
+{% endblock %}

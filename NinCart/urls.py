@@ -19,7 +19,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('', include('user.urls')),
-    path('nincart-admin/', include('adminapp.urls')),
     path('inventory/', include('inventory.urls')),
     path('admin/', admin.site.urls),
 ]
