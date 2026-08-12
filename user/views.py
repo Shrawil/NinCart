@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.hashers import make_password, check_password
 from .models import User
 from inventory.models import Items, Category
+from django.db.models import Count
 
 def home(request):
     category = Category.objects.all()
@@ -13,6 +14,21 @@ def home(request):
             "category":category,
             "items":items,
         }
+    )
+
+def analytics(request):
+    categories = list(
+        Items.objects.values(
+            "category__name"
+        ).annotate(
+            total=Count("id")
+        )
+    )
+
+    return render(
+        request,
+        "analytics.html",
+        {"categories": categories}
     )
 
 def show_items(request, c_id):
