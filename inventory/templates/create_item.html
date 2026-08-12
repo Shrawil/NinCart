@@ -5,7 +5,7 @@
 {% block content %}
 <div class="container my-4">
     <h2 class="fw-bold mb-4">Create Item</h2>
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="mb-3">
             <label for="itemname" class="form-label">Item name</label>
@@ -17,7 +17,12 @@
         </div>
         <div class="mb-3">
             <label for="itemcategory" class="form-label">Item category</label>
-            <input type="text" class="form-control" id="itemcategory" name="itemcategory">
+            <select class="form-select" id="itemcategory" name="itemcategory" required>
+                <option value="" disabled selected>Select a category</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
         </div>
         <div class="mb-3">
             <label for="itemcompany" class="form-label">Item company</label>

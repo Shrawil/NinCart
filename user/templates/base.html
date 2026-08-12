@@ -14,10 +14,13 @@
             <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">NinCart</a>
             <div class="d-flex gap-2">
                 {% if request.session.user_id %}
+                {% if user.role == "admin" %}
+                <a href="{% url 'create_item' %}" class="btn btn-outline-success btn-sm">+ Create Item</a>
+                {% endif %}
                 {% if request.path != "/cart/" %}
                 <a href="{% url 'cart' %}" class="btn btn-outline-primary btn-sm">Cart</a>
                 {% endif %}
-                <a href="{% url 'logout' %}" class="btn btn-outline-primary btn-sm">Logout</a>
+                <a href="{% url 'logout' %}" class="btn btn-outline-warning btn-sm">Logout</a>
                 {% else %}
                 <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">Login</a>
                 <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Register</a>
