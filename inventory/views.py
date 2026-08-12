@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from user.models import User
-from .models import Items
+from .models import Items, Category
 
 def inventory(request):
     if request.session["user_id"]:
@@ -17,11 +17,13 @@ def inventory(request):
 def create_item(request):
     if request.method == "POST":
         name = request.POST.get("itemname")
+        price = request.POST.get("itemprice")
         company = request.POST.get("itemcompany")
+        category = request.POST.get("itemcategory")
         image = request.FILES.get("itemimage")
         description = request.POST.get("itemdesc")
         stock = request.POST.get("itemstock")
-        item = Items.objects.create(name=name, company=company, image=image, desc=description, stock=stock)
+        item = Items.objects.create(name=name, company=company, category=Category.objects.get(name=category), price=price, image=image, desc=description, stock=stock)
         item.save()
         return redirect("inventory")
     return render(

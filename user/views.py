@@ -1,15 +1,44 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.hashers import make_password, check_password
 from .models import User
+from inventory.models import Items, Category
 
 def home(request):
-    if request.session["user_id"]:
-        user = User.objects.get(id=request.session["user_id"])
+    category = Category.objects.all()
+    items = Items.objects.all()
     return render(
         request,
         "home.html",
-        {"user":user}
+        {
+            "category":category,
+            "items":items,
+        }
     )
+
+def show_items(request, c_id):
+    items = Items.objects.filter(category=c_id)
+    return render(
+        request,
+        "show_items.html",
+        {
+            "items":items,
+            "category":Category.objects.filter(id=c_id).first(),
+        }
+    )
+
+def search_view(request):
+    if request.method == "POST":
+        query = request.POST.get("q", "")
+        # Return an empty queryset when no search term is entered.
+        items = Items.objects.none()
+        if query:
+            items = Items.objects.filter(
+                name__icontains=query
+            )
+    return render(request, "home.html", {
+        "query": query,
+        "items": items,
+    })
 
 def cart(request):
     return render(

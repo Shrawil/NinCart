@@ -7,4 +7,4 @@ class User(models.Model):
     role = models.CharField(max_length=10, default="user")   
 
     def __str__(self):
-        return f"{self.id} | {self.name} | {self.role}"
+        return f"{self.id} | {self.username} | {self.role}"

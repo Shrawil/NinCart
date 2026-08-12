@@ -7,4 +7,6 @@ urlpatterns = [
     path('login/', views.login_view, name="login"),
     path('logout/', views.logout_view, name="logout"),
     path('cart/', views.cart, name="cart"),
+    path('search_view/', views.search_view, name="search_view"),
+    path('show_items/<int:c_id>/', views.show_items, name="show_items"),
 ]
