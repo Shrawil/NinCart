@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect
-from .models import *
+from .models import Cart, CartItem
+from user.models import User
+from inventory.models import Items
+from django.contrib import messages
 
 def check_session(request):
     try:
@@ -12,6 +15,9 @@ def check_session(request):
 def cart(request):
     if not check_session(request):
         return redirect("login")
+    
+    user = User.objects.get(id=request.session['user_id'])
+
     # Create or get the cart
     cart, created = Cart.objects.get_or_create(user=user)
 
@@ -41,7 +47,7 @@ def add_to_cart(request, item_id):
     if not created:
         cart_item.quantity += 1
         cart_item.save()
-
+    messages.success(request, "Item added to cart!")
     return redirect("home")
 
 def remove_from_cart(request, item_id):
@@ -69,5 +75,5 @@ def remove_from_cart(request, item_id):
         cart_item.save()
     else:
         cart_item.delete()
-
+    messages.warning(request, "Item removed from cart!")
     return redirect("cart")

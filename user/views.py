@@ -31,8 +31,9 @@ def analytics(request):
         {"categories": categories}
     )
 
-def show_items(request, c_id):
+def show_items(request, c_name):
     category = Category.objects.all()
+    c_id = Category.objects.get(name=c_name).id
     items = Items.objects.filter(category=c_id)
     return render(
         request,

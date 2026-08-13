@@ -30,7 +30,7 @@
         </div>
         {% for c in cat %}
             <div class="col">
-                <a href="{% url 'show_items' c.id %}" class="btn btn-outline-secondary w-100 text-truncate">
+                <a href="{% url 'show_items' c.name %}" class="btn btn-outline-secondary w-100 text-truncate">
                     {{ c.name }}
                 </a>
             </div>

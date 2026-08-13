@@ -13,12 +13,12 @@ def isAdmin(request):
 
 def inventory(request):
     if not isAdmin(request):
-        return redirect("login")
+        return redirect("home")
     return redirect("create_item")
 
 def edit_item(request, item_id):
     if not isAdmin(request):
-        return redirect("login")
+        return redirect("home")
     item = Items.objects.get(id=item_id)
     categories = Category.objects.all()
     if request.method == "POST":
@@ -49,7 +49,7 @@ def edit_item(request, item_id):
 
 def create_item(request):
     if not isAdmin(request):
-        return redirect("login")
+        return redirect("home")
     if request.method == "POST":
         name = request.POST.get("itemname")
         price = request.POST.get("itemprice")
@@ -76,6 +76,6 @@ def create_item(request):
 
 def delete_item(request, item_id):
     if not isAdmin(request):
-        return redirect("login")
+        return redirect("home")
     Items.objects.filter(id=item_id).delete()
     return redirect("home")
