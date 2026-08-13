@@ -20,6 +20,9 @@
                     {% if request.path != "/cart/" %}
                         <a href="{% url 'cart' %}" class="btn btn-outline-primary btn-sm">Cart</a>
                     {% endif %}
+                    {% if request.path != "/my_orders/" %}
+                        <a href="{% url 'my_orders' %}" class="btn btn-outline-primary btn-sm">Orders</a>
+                    {% endif %}
                     <a href="{% url 'logout' %}" class="btn btn-outline-warning btn-sm">Logout</a>
                 {% else %}
                 <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">Login</a>

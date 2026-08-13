@@ -22,7 +22,7 @@ Cart
         {% endfor %}
     </div>
     {% endif %}
-    
+
     <!-- Items Grid -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         {% for cart_item in items %}
@@ -80,15 +80,14 @@ Cart
                         {% endif %}
                     </div>
 
-                    <div class="pt-3 border-top mt-auto">
-                        <a
-                            href="{% url 'remove_from_cart' cart_item.item.id %}"
-                            class="btn btn-outline-danger w-100"
-                        >
+                    <div class="pt-3 border-top mt-auto d-flex gap-2">
+                        <a href="{% url 'remove_from_cart' cart_item.item.id %}" class="btn btn-outline-danger w-50">
                             Remove from cart
                         </a>
+                        <a href="{% url 'order_item' cart_item.item.id %}" class="btn btn-success w-50">
+                            Buy now
+                        </a>
                     </div>
-
                 </div>
             </div>
         </div>

@@ -35,3 +35,19 @@ class CartItem(models.Model):
                 name="unique_item_in_cart"
             )
         ]
+
+class Order(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE
+    )
+
+    item = models.ForeignKey(
+        Items,
+        on_delete=models.CASCADE
+    )
+
+    quantity = models.PositiveIntegerField(default=1)
+
+    def __str__(self):
+        return f"{self.quantity} x {self.item} ordered by {self.user}."

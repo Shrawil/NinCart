@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .models import Cart, CartItem
+from .models import Cart, CartItem, Order
 from user.models import User
 from inventory.models import Items
 from django.contrib import messages
@@ -11,6 +11,43 @@ def check_session(request):
     except KeyError:
         return False
 
+def order_item(request, item_id):
+    item = Items.objects.get(id=item_id)
+    user = User.objects.get(id=request.session['user_id'])
+    cart = Cart.objects.get(user=user)
+    cart_item = CartItem.objects.get(
+        cart=cart,
+        item=item
+    )
+    # If item's quantity is more than available item's stock 
+    if cart_item.quantity > item.stock:
+        messages.warning(request, "Not enough stock left to place order!")
+        return redirect("cart")
+
+    Order.objects.create(
+        user=user,
+        item=item,
+        quantity=cart_item.quantity
+    )
+
+    item.stock -= cart_item.quantity
+    cart_item.delete()
+    item.save()
+
+    messages.success(request, "Order placed!")
+    return redirect("cart")
+
+def my_orders(request):
+    orders = Order.objects.all().order_by("-id")
+    return render(
+        request, 
+        "my_orders.html",
+        {
+            "orders":orders
+        }
+    )
+
+# CART SYSTEM 
 
 def cart(request):
     if not check_session(request):
