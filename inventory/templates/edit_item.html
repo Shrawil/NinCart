@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory | Create Item{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h2 class="fw-bold mb-4">Create Item</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="itemname" class="form-label">Item name</label>
+            <input type="text" class="form-control" id="itemname" name="itemname" value="{{item.name}}">
+        </div>
+        <div class="mb-3">
+            <label for="itemprice" class="form-label">Item price</label>
+            <input type="number" class="form-control" id="itemprice" name="itemprice" value="{{item.price}}">
+        </div>
+        <div class="mb-3">
+            <label for="itemcategory" class="form-label">Item category</label>
+            <select class="form-select" id="itemcategory" name="itemcategory">
+                <option value="" disabled selected>Select a category</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="itemcompany" class="form-label">Item company</label>
+            <input type="textarea" class="form-control" id="itemcompany" name="itemcompany" value="{{item.company}}">
+        </div>
+        <div class="mb-3">
+            <label for="itemdesc" class="form-label">Item description</label>
+            <input type="textarea" class="form-control" id="itemdesc" name="itemdesc" value="{{item.desc}}">
+        </div>
+        <div class="mb-3">
+            <label for="itemimage" class="form-label">Item image</label>
+            <input type="file" class="form-control" id="itemimage" name="itemimage">
+        </div>
+        <div class="mb-3">
+            <label for="itemstock" class="form-label">Stock</label>
+            <input type="number" class="form-control" id="itemstock" name="itemstock" value="{{item.stock}}">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+</div>
+{% endblock %}

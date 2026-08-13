@@ -4,6 +4,35 @@ from .models import Items, Category
 def inventory(request):
     return redirect("create_item")
 
+def edit_item(request, item_id):
+    item = Items.objects.get(id=item_id)
+    categories = Category.objects.all()
+    if request.method == "POST":
+        try:
+            category = get_object_or_404(Category, id=request.POST.get("itemcategory"))
+        except:
+            category = item.category
+        image = request.FILES.get("itemimage")
+        if not image:
+            image = item.image
+        item.name = request.POST.get("itemname")
+        item.price = request.POST.get("itemprice")
+        item.category = category
+        item.company = request.POST.get("itemcompany")
+        item.desc = request.POST.get("itemdesc")
+        item.image = image
+        item.stock = request.POST.get("itemstock")
+        item.save()
+        return redirect("home")
+    return render(
+        request,
+        "edit_item.html",
+        { 
+            "item":item,
+            "categories":categories,
+        }
+    )
+
 def create_item(request):
     if request.method == "POST":
         name = request.POST.get("itemname")

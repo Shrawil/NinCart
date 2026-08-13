@@ -27,6 +27,11 @@
 
     <!-- Categories Grid -->
     <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2 mb-4">
+        <div class="col">
+            <a href="{% url 'home' %}" class="btn btn-outline-primary w-100 text-truncate">
+                All
+            </a>
+        </div>
         {% for c in category %}
             <div class="col">
                 <a href="{% url 'show_items' c.id %}" class="btn btn-outline-secondary w-100 text-truncate">
@@ -108,8 +113,11 @@
                     {% endif %}
 
                     {% if request.session.user_id and user.role == "admin" %}
-                    <div class="pt-3 border-top mt-auto">
-                        <a href="{% url 'delete_item' item.id %}" class="btn btn-outline-danger w-100">
+                    <div class="pt-3 border-top mt-auto d-flex gap-2">
+                        <a href="{% url 'edit_item' item.id %}" class="btn btn-outline-info w-50">
+                            Edit Item
+                        </a>
+                        <a href="{% url 'delete_item' item.id %}" class="btn btn-outline-danger w-50">
                             Delete Item
                         </a>
                     </div>

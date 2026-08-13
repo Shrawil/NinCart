@@ -32,12 +32,14 @@ def analytics(request):
     )
 
 def show_items(request, c_id):
+    category = Category.objects.all()
     items = Items.objects.filter(category=c_id)
     return render(
         request,
         "show_items.html",
         {
             "items":items,
+            "cat":category,
             "category":Category.objects.filter(id=c_id).first(),
         }
     )
