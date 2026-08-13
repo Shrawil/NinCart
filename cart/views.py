@@ -1,12 +1,17 @@
 from django.shortcuts import render, redirect
 from .models import *
 
-def cart(request):
-    if request.session['user_id']:
+def check_session(request):
+    try:
         user = User.objects.get(id=request.session['user_id'])
-    else:
-        return redirect('login')
+        return True
+    except KeyError:
+        return False
 
+
+def cart(request):
+    if not check_session(request):
+        return redirect("login")
     # Create or get the cart
     cart, created = Cart.objects.get_or_create(user=user)
 
@@ -16,6 +21,8 @@ def cart(request):
     return render(request, "cart.html", {"items":cart_items})
 
 def add_to_cart(request, item_id):
+    if not check_session(request):
+        return redirect("login")
     # Get the actual item using the item_id
     item = Items.objects.get(id=item_id)
 
@@ -38,7 +45,8 @@ def add_to_cart(request, item_id):
     return redirect("home")
 
 def remove_from_cart(request, item_id):
-
+    if not check_session(request):
+        return redirect("login")
     user_id = request.session.get("user_id")
 
     if not user_id:

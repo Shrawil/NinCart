@@ -1,10 +1,24 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Items, Category
+from user.models import User
+
+def isAdmin(request):
+    try:
+        user = User.objects.get(id=request.session['user_id'])
+        if user.role == 'admin':
+            return True
+        return False
+    except KeyError:
+        return False
 
 def inventory(request):
+    if not isAdmin(request):
+        return redirect("login")
     return redirect("create_item")
 
 def edit_item(request, item_id):
+    if not isAdmin(request):
+        return redirect("login")
     item = Items.objects.get(id=item_id)
     categories = Category.objects.all()
     if request.method == "POST":
@@ -34,6 +48,8 @@ def edit_item(request, item_id):
     )
 
 def create_item(request):
+    if not isAdmin(request):
+        return redirect("login")
     if request.method == "POST":
         name = request.POST.get("itemname")
         price = request.POST.get("itemprice")
@@ -59,5 +75,7 @@ def create_item(request):
     return render(request, "create_item.html", {"categories": categories})
 
 def delete_item(request, item_id):
+    if not isAdmin(request):
+        return redirect("login")
     Items.objects.filter(id=item_id).delete()
     return redirect("home")

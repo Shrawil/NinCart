@@ -58,12 +58,6 @@ def search_view(request):
         "items": items,
     })
 
-def cart(request):
-    return render(
-        request,
-        "cart.html"
-    )
-
 def logout_view(request):
     request.session.flush()
     return redirect("home")
