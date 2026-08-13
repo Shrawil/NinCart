@@ -17,6 +17,9 @@ def home(request):
     )
 
 def analytics(request):
+
+    items = Items.objects.all()
+
     categories = list(
         Items.objects.values(
             "category__name"
@@ -25,10 +28,20 @@ def analytics(request):
         )
     )
 
+    top_products = Items.objects.order_by('-order_count')[:10]
+
+    item_names = [p.name for p in top_products]
+    order_counts = [p.order_count for p in top_products]
+
     return render(
         request,
         "analytics.html",
-        {"categories": categories}
+        {
+            "categories": categories,
+            "items": items,
+            "item_names": item_names,
+            "order_counts": order_counts,
+        }
     )
 
 def show_items(request, c_name):

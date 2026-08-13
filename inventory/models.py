@@ -19,6 +19,7 @@ class Items(models.Model):
     desc = models.TextField()
     stock = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+    order_count = models.PositiveBigIntegerField(default=0)
 
     def __str__(self):
         return f"{self.id} | {self.name} | {self.company}"

@@ -31,8 +31,9 @@ def order_item(request, item_id):
     )
 
     item.stock -= cart_item.quantity
-    cart_item.delete()
+    item.order_count += cart_item.quantity
     item.save()
+    cart_item.delete()
 
     messages.success(request, "Order placed!")
     return redirect("cart")

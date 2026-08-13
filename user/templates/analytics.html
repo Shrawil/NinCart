@@ -5,38 +5,130 @@ Analytics
 {% endblock %}
 
 {% block content %}
+<style>
+    .charts-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        width: 100%;
+    }
 
-<h1>Analytics</h1>
+    .chart-box {
+        position: relative;
+        height: 380px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
 
-<canvas id="categoryChart"></canvas>
+    /* Fix white-on-white text issues */
+    .chart-box h3 {
+        color: #1f2937; 
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.25rem;
+    }
 
+    .chart-box canvas {
+        width: 100% !important;
+        max-height: 290px !important;
+    }
+
+    @media (max-width: 768px) {
+        .charts-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="charts-container">
+
+    <div class="chart-box">
+        <h3>Products by Category</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Top 10 Units Sold</h3>
+        <canvas id="orderChart"></canvas>
+    </div>
+
+</div>
+
+<!-- Safely serialize all variables via Django's json_script -->
 {{ categories|json_script:"categories-data" }}
+{{ item_names|json_script:"item-names-data" }}
+{{ order_counts|json_script:"order-counts-data" }}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
+    // 1. Parse Data Safely
     const categories = JSON.parse(
         document.getElementById("categories-data").textContent
     );
+    const itemNames = JSON.parse(
+        document.getElementById("item-names-data").textContent
+    );
+    const orderCounts = JSON.parse(
+        document.getElementById("order-counts-data").textContent
+    );
 
-    const canvas = document.getElementById("categoryChart");
+    // Slice to Top 10 elements on the front-end safety net
+    const topItemNames = itemNames.slice(0, 10);
+    const topOrderCounts = orderCounts.slice(0, 10);
 
-    new Chart(canvas, {
+    // 2. Category Chart
+    const categoryCanvas = document.getElementById("categoryChart");
+    new Chart(categoryCanvas, {
         type: "bar",
-
         data: {
-            labels: categories.map(
-                item => item.category__name
-            ),
-
+            labels: categories.map(item => item.category__name),
             datasets: [{
                 label: "Products",
-                data: categories.map(
-                    item => item.total
-                )
+                data: categories.map(item => item.total),
+                backgroundColor: "rgba(54, 162, 235, 0.6)",
+                borderColor: "rgba(54, 162, 235, 1)",
+                borderWidth: 1
             }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+    // 3. Order Chart
+    const orderCanvas = document.getElementById("orderChart");
+    new Chart(orderCanvas, {
+        type: "bar",
+        data: {
+            labels: topItemNames,
+            datasets: [{
+                label: "Units Sold",
+                data: topOrderCounts,
+                backgroundColor: "rgba(75, 192, 192, 0.6)",
+                borderColor: "rgba(75, 192, 192, 1)",
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
         }
     });
 </script>
-
 {% endblock %}
